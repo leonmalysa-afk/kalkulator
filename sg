@@ -6,16 +6,19 @@ def x1()->list:
         x.append(randint(1,100))
     return x
 
+
 def x2(n:int)->list[list]:
     x = []
     for _ in range(n):
         x.append(x1())
     return x
 
+
 x = x2(100)
 print(x)
 
-def czy_to_jest_tr(a:float,b:float,c:float):
+
+def czy_to_jest_tr(a:float,b:float,c:float)->bool:
     x = [a,b,c]
     x.sort()
     a,b,c = x
@@ -23,40 +26,86 @@ def czy_to_jest_tr(a:float,b:float,c:float):
         return True
     return False
 
+
 def ile_tr(lst:list[list])->int:
     ile = 0
     for el in lst:
         a,b,c = el
         if czy_to_jest_tr(a,b,c):
             ile += 1
-        return ile
+    return ile
+
 
 def czy_to_jest_tr_pr(a:float,b:float,c:float)->bool:
     x = [a,b,c]
     x.sort()
     a,b,c = x
-    if a**2 + b**2 == c**2:
+    if czy_to_jest_tr(a,b,c) and a**2 + b**2 == c**2:
         return True
     return False
+
 
 def ile_tr_pr(lst:list[list])->int:
     ile = 0
     for el in lst:
         a,b,c = el
-        if czy_to_jest_tr_pr(a,b,c):    
+        if czy_to_jest_tr_pr(a,b,c):
             ile += 1
-        return ile
-    
-print(ile_tr(x))
-print(ile_tr_pr(x))
+    return ile
 
 
+def czy_to_jest_tr_rownoboczny(a:float,b:float,c:float)->bool:
+    if czy_to_jest_tr(a,b,c) and a == b == c:
+        return True
+    return False
 
 
-DOPISAC JAKIES iNNE TROJKATY
+def czy_to_jest_tr_rownoramienny(a:float,b:float,c:float)->bool:
+    if czy_to_jest_tr(a,b,c):
+        if a == b or a == c or b == c:
+            return True
+    return False
 
 
+def czy_to_jest_tr_roznoboczny(a:float,b:float,c:float)->bool:
+    if czy_to_jest_tr(a,b,c):
+        if a != b and a != c and b != c:
+            return True
+    return False
 
+
+def ile_tr_rownobocznych(lst:list[list])->int:
+    ile = 0
+    for el in lst:
+        a,b,c = el
+        if czy_to_jest_tr_rownoboczny(a,b,c):
+            ile += 1
+    return ile
+
+
+def ile_tr_rownoramiennych(lst:list[list])->int:
+    ile = 0
+    for el in lst:
+        a,b,c = el
+        if czy_to_jest_tr_rownoramienny(a,b,c):
+            ile += 1
+    return ile
+
+
+def ile_tr_roznobocznych(lst:list[list])->int:
+    ile = 0
+    for el in lst:
+        a,b,c = el
+        if czy_to_jest_tr_roznoboczny(a,b,c):
+            ile += 1
+    return ile
+
+
+print("Wszystkie trojkaty:", ile_tr(x))
+print("Trojkaty prostokatne:", ile_tr_pr(x))
+print("Trojkaty rownoboczne:", ile_tr_rownobocznych(x))
+print("Trojkaty rownoramienne:", ile_tr_rownoramiennych(x))
+print("Trojkaty roznoboczne:", ile_tr_roznobocznych(x))
 
 
 
