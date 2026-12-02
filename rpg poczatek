@@ -1,0 +1,52 @@
+from random import randint
+
+# ----------------------------------------
+HP = 100
+MAX_HP = 100
+GOLD = 200
+ATAK = 10
+
+# ----------------------------------------
+
+def czy_zyje() -> bool:
+    global HP, MAX_HP
+    if HP > 0:
+        return True
+    return False
+
+# ----------------------------------------
+
+def ulepsz_bron():
+    global GOLD,ATAK
+    if GOLD > 100:
+        GOLD -= 100
+        ATAK += 10
+    else:
+        print("J***c Biede")
+
+
+
+
+
+# ----------------------------------------
+
+def kowal():
+    while True:
+        print("a - aromor")
+        print("b - bron")
+
+
+
+# ----------------------------------------
+def miasto():
+    print("Gdzie idzie:")
+    print("a -Kowal")
+    inp = input(": ")
+    if inp == "a":
+        pass
+
+# ----------------------------------------
+
+while czy_zyje():
+    pass
+
